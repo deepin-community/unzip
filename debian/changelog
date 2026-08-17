@@ -1,27 +1,29 @@
-unzip (6.0.1-deepin2) unstable; urgency=medium
+unzip (6.0-29+deb13u1) trixie-security; urgency=high
 
-  [ Marc Deslauriers ]
-  * SECURITY UPDATE: Null pointer dereference in unzip (LP: #1957077)
-    - debian/patches/CVE-2021-4217.patch: Fix null pointer dereference and
-      use of uninitialized data.
-    - CVE-2021-4217
+  * Apply upstream fix for CAN-2026-2034440. Closes: #1142904.
+    (heap out-of-bounds read in EF_IZUNIX3 extra field handler)
+  * Apply upstream fix for CAN-2026-2034443. Closes: #1142905.
+    (stack out-of-bounds NUL write in EF_SMARTZIP handler)
+  * Apply upstream fix for CAN-2026-2034442. Closes: #1142906.
+    (heap buffer overflow WRITE in memextract() STORED path)
 
- -- Tianyu Chen <sweetyfish@deepin.org>  Wed, 25 Dec 2024 15:49:03 +0800
+ -- Santiago Vila <sanvila@debian.org>  Tue, 11 Aug 2026 00:10:00 +0200
 
-unzip (6.0.1-deepin1) unstable; urgency=medium
+unzip (6.0-29) unstable; urgency=medium
 
-  * Update to 6.0-28.
-  * Apply previous patches:
-    29-natspec-iso-cp-unix.patch
-  * Fix CVE-2022-0529 and CVE-2022-0530.
+  * Ignore invalid "Total number of disks" field on Microsoft ZIP64 files.
+    Closes: #661956, #1064000.
+  * Drop conflicting declarations of gmtime() and localtime().
+    Should fix build with gcc-15. Closes: #1098043.
+  * Fix zipgrep handling of escapes. Closes: #1054628.
+  * Stop using update-mime. Closes: #1072396.
+  * Add debian/source/lintian-overrides for *.a files.
+  * Do not trim Debian changelog.
+  * Add debian/salsa-ci.yml.
+  * Add Vcs-Git and Vcs-Browser fields.
+  * Update Standards-Version.
 
- -- Tianyu Chen <sweetyfish@deepin.org>  Wed, 25 Dec 2024 15:41:34 +0800
-
-unzip (6.0.1-deepin) stable; urgency=medium
-
-  * ['Rebuild  against by  current gcc 11.2']
-
- -- Deepin Packages Builder <packages@deepin.org>  Wed, 10 Aug 2022 21:30:35 +0800
+ -- Santiago Vila <sanvila@debian.org>  Tue, 11 Mar 2025 16:40:00 +0100
 
 unzip (6.0-28) unstable; urgency=medium
 
